@@ -1,0 +1,4 @@
+*.zip binary
+*.json -text
+*.py -text
+*.bat -text

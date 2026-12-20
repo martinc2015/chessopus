@@ -1,0 +1,17 @@
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.pgn
+*.sqlite*
+*.db
+*.log
+*.partial
+.pytest_cache/
+training/corpus/
+training/state.json
+training/candidate_6h.json
+data/nk_martin/metadata/
+data/nk_martin/style-v*/cache/

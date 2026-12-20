@@ -1,0 +1,5 @@
+Flask>=3.0,<4.0
+# python-chess (publicado en PyPI como "chess")
+chess>=1.10,<2.0
+catboost==1.2.10
+numpy>=1.26,<3
