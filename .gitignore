@@ -15,3 +15,6 @@ training/state.json
 training/candidate_6h.json
 data/nk_martin/metadata/
 data/nk_martin/style-v*/cache/
+
+training/state_5m.json
+training/candidate_6h05.json

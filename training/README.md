@@ -13,3 +13,7 @@ Los pesos que usa el juego están en `data/nk_martin/style-v2/`. El ajuste de 1 
 ## Reanudar desde las 4 horas (opcional)
 
 Para jugar **no** hace falta este paso. Hace falta el corpus original, en PGN, en `training/corpus/chesscom/` y `training/corpus/lichess/`. El entrenador verifica la huella de los conjuntos de partidas; una exportación posterior puede no coincidir. Copiá `resume_from_4h.json` a `state.json` dentro de `training/`, ejecutá `python -m training.continue_6h --seconds 21600 --workers 4` desde la raíz. Los resultados quedan en `training/`; no modifica los pesos activos ni publica nada. Una corrida de tiempo fijo puede procesar distinta cantidad de posiciones en otro hardware.
+
+## Continuación de cinco minutos (5.1.5)
+
+`checkpoint_6h05.json` guarda el estado final de la continuación. Para reproducir la corrida con el mismo corpus, ejecutá `python -m training.continue_5m --workers 4`. Si no hay un estado de trabajo, parte del checkpoint de 6 horas y de los pesos publicados en 5.1.4. Escribe `state_5m.json` y `candidate_6h05.json` sin modificar los pesos de la app.

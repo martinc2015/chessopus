@@ -15,7 +15,7 @@ from engine.personal import PersonalEngine
 from game import START_FEN, MoveError
 from game.timed import TIME_CONTROLS, TimedGame
 
-APP_VERSION = "5.1.4"
+APP_VERSION = "5.1.5"
 
 api = Blueprint("api", __name__, url_prefix="/api")
 
@@ -96,7 +96,7 @@ def create_app(engine: Engine | PersonalEngine | None = None) -> Flask:
     app.extensions["model_sha256"] = getattr(engine, "sha256", None)
     app.extensions["chessopus_training"] = {
         key: getattr(engine, key, None)
-        for key in ("style_adjustment", "style_adjustment_4h", "style_adjustment_6h")
+        for key in ("style_adjustment", "style_adjustment_4h", "style_adjustment_6h", "style_adjustment_6h05")
     }
     app.register_blueprint(api)
 

@@ -31,8 +31,8 @@ def ready(white):
     raise RuntimeError('Engine did not reply')
 try:
     meta=req('/api/clone')
-    assert meta=={'application':'ChessOpus','version':'5.1.4','player':'nk_martin','model_sha256':'c109279b12b8c43acf6ff07c3a6f403367a20b32a149b99bc6fe44b11db8bd63','style_adjustment':'personal-extra-v1','style_adjustment_4h':'personal-extra-4h-v1','style_adjustment_6h':'personal-extra-6h-v1'},meta
-    assert b'v5.1.4' in req('/',raw=True)
+    assert meta=={'application':'ChessOpus','version':'5.1.5','player':'nk_martin','model_sha256':'c109279b12b8c43acf6ff07c3a6f403367a20b32a149b99bc6fe44b11db8bd63','style_adjustment':'personal-extra-v1','style_adjustment_4h':'personal-extra-4h-v1','style_adjustment_6h':'personal-extra-6h-v1','style_adjustment_6h05':'personal-extra-6h05-v1'},meta
+    assert b'v5.1.5' in req('/',raw=True)
     for color,mins in [('white',5),('black',10)]:
         req('/api/game/reset',{'color':color,'minutes':mins})
         d=ready(color=='white')
@@ -42,6 +42,6 @@ try:
         req('/api/game/move',{'uci':move.uci(),'fen':d['fen'],'game_id':d['clock']['game_id']})
         d2=ready(color=='white')
         assert d2['fen']!=d['fen']
-    print('LOCAL-HTTP-OK 5.1.4, 5/10 minutes, tactical',m,flush=True)
+    print('LOCAL-HTTP-OK 5.1.5, 5/10 minutes, tactical',m,flush=True)
 finally:
     srv.shutdown()

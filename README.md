@@ -1,6 +1,6 @@
-# ChessOpus 5.1.4
+# ChessOpus 5.1.5
 
-ChessOpus es un juego web local contra un motor entrenado para imitar el estilo de `nk_martin`. El modelo y los ajustes activos son los mismos de la [versión publicada](https://martinchess.pythonanywhere.com/?v=5.1.4).
+ChessOpus es un juego web local contra un motor entrenado para imitar el estilo de `nk_martin`. El modelo y los ajustes activos son los mismos de la [versión publicada](https://martinchess.pythonanywhere.com/?v=5.1.5).
 
 ## Jugar en Windows
 
@@ -35,5 +35,7 @@ En Linux/macOS instalá **Stockfish 19** para tu sistema. Debe estar en el PATH 
 - Corrida de 4 horas: `personal_extra_4h_v1.json`.
 - Continuación de 2 horas: `personal_extra_6h_v1.json`. Contiene el ajuste acumulado de las 6 horas; no se suma dos veces a las 4 horas.
 - También están los modelos históricos exportados, el código y los registros de continuación en [training/](training/README.md).
+
+- Continuación de 5 minutos: `personal_extra_6h05_v1.json`. Es el ajuste acumulado que queda activo, sin sumar dos veces el mismo entrenamiento.
 
 La API local `/api/clone` muestra qué modelo y ajustes están activos. Para verificar instalación y partidas: `python -m tests.smoke_release` desde la raíz. No se incluyen bases locales, partidas crudas, credenciales ni entornos virtuales.
