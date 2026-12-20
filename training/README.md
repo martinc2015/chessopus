@@ -21,3 +21,7 @@ Para jugar **no** hace falta este paso. Hace falta el corpus original, en PGN, e
 ## Diez minutos adicionales (5.1.6)
 
 `checkpoint_6h15.json` guarda el estado después de 6 h 15 min de la corrida acumulativa. `python -m training.continue_10m --workers 4` reproduce el tramo final desde el checkpoint de 6 h 05 min si tenés el mismo corpus. Los resultados se escriben aparte; no modifica el modelo activo.
+
+## Cerrar finales ganados con dama
+
+`python -m training.train_queen_endgame --corpus <carpeta-de-PGN> --output data/nk_martin/queen_endgame_v1.json` usa las subcarpetas `chesscom` y `lichess`. El conjunto de prueba separa partidas completas; no se publican las partidas ni jugadas individuales del entrenamiento. El perfil prioriza alternativas que conservan una gran ventaja, sin cambiar la política normal fuera de este tipo de final. Stockfish comprueba las alternativas y da prioridad al mate forzado.

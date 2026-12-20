@@ -12,12 +12,13 @@ from flask import Blueprint, Flask, current_app, jsonify, render_template, reque
 
 from engine import Engine
 from engine.personal import PersonalEngine
+from engine.queen_endgame import load_weights as load_queen_endgame
 from game import START_FEN, MoveError
 from game.timed import TIME_CONTROLS, TimedGame
 
 from build_version import load as load_build
 
-BUILD = load_build("5.1.6")
+BUILD = load_build("5.1.7")
 APP_VERSION = BUILD["version"]
 
 api = Blueprint("api", __name__, url_prefix="/api")
@@ -42,7 +43,7 @@ def board_position():
 @api.get("/clone")
 def clone_info():
     """Identifica esta aplicación para los lanzadores locales."""
-    return jsonify(application="ChessOpus", version=APP_VERSION, build=BUILD, player="nk_martin", model_sha256=current_app.extensions["model_sha256"], **current_app.extensions["chessopus_training"])
+    return jsonify(application="ChessOpus", version=APP_VERSION, build=BUILD, endgame_profile="queen-endgame-v1" if load_queen_endgame() is not None else None, player="nk_martin", model_sha256=current_app.extensions["model_sha256"], **current_app.extensions["chessopus_training"])
 
 
 @api.get("/game")

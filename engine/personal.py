@@ -16,6 +16,7 @@ from .style_features import FEATURES, candidates, tactical_values
 from .style_extra import ADJUSTMENT_ID, load_adjustment, reweight
 from .style_four_hours import apply as apply_four_hours, load as load_four_hours
 from .tactical_guard import safeguarded_choice
+from .queen_endgame import closing_move
 
 MODEL = Path(__file__).resolve().parents[1] / "data/nk_martin/clone.zip"
 
@@ -29,6 +30,7 @@ class PersonalDecision:
     observations: int
     probability: float
     time_ms: float
+    closing: bool = False
 
     def as_dict(self):
         source = (
@@ -37,7 +39,7 @@ class PersonalDecision:
             else ("blend" if self.observations else "model")
         )
         return {
-            "source": source,
+            "source": "queen_endgame" if self.closing else source,
             "book": self.observations >= 2,
             "observations": self.observations,
             "probability": round(self.probability, 6),
@@ -226,6 +228,9 @@ class PersonalEngine:
 
     def choose_move(self, board):
         start = time.perf_counter()
+        conversion = closing_move(board)
+        if conversion is not None:
+            return PersonalDecision(conversion, 0, 1.0, (time.perf_counter() - start) * 1000, closing=True)
         trace = {}
         moves, probabilities, _ = self.probabilities(board, trace=trace)
         index = (

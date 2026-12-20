@@ -1,0 +1,47 @@
+{
+  "id": "queen-endgame-v1",
+  "features": [
+    "capture",
+    "check",
+    "king_approach",
+    "queen_approach",
+    "enemy_king_options",
+    "edge_pressure",
+    "move_bishop",
+    "move_queen",
+    "move_pawn",
+    "move_king",
+    "twofold",
+    "pawn_progress",
+    "defender_promotion_threat"
+  ],
+  "weights": [
+    0.8536086843613087,
+    1.1324931723292941,
+    0.9820753279421505,
+    0.5638124594698029,
+    1.0050873372897353,
+    1.4256396082199045,
+    -0.20888164398737316,
+    -0.6041812331179454,
+    0.8501887228969546,
+    -0.2737309676140656,
+    -0.08445477036876234,
+    0.16128632465046394,
+    -0.6148802880682491
+  ],
+  "inventory": {
+    "chesscom_train_positions": 378,
+    "chesscom_test_positions": 148,
+    "lichess_train_positions": 100,
+    "lichess_test_positions": 22,
+    "chesscom_train_games": 67,
+    "chesscom_test_games": 23,
+    "lichess_train_games": 17,
+    "lichess_test_games": 6
+  },
+  "reserved": {
+    "uniform_nll": 3.3849615466432,
+    "trained_nll": 2.8445512390095486
+  }
+}
