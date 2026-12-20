@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "run": "pilot",
+  "state": "complete",
+  "started_at_utc": "2026-12-20T14:25:09+00:00",
+  "finished_at_utc": "2026-12-20T22:33:47+00:00",
+  "effective_seconds": 28903.050402604887,
+  "backend": "CPU + OpenCL",
+  "step": 11083872,
+  "ranking_replicas": 6,
+  "sampled_positions_with_reuse": 9931149312,
+  "training_rows": 75544,
+  "reference": {
+    "version": "5.1.7",
+    "commit": "6128ea9a05808f0c9f980290b5390ba224f5067e",
+    "active_model_sha256": "c109279b12b8c43acf6ff07c3a6f403367a20b32a149b99bc6fe44b11db8bd63"
+  },
+  "decision": {
+    "selected": "5.1.7",
+    "promoted": false
+  },
+  "local_files_sha256": {
+    "games.json": "8ef4909ac1dbb757e18d3f137c535a5b12000a9c9b0c87d898b0180a1b100a13",
+    "checkpoint.npz": "b8cad462860c1e4ea2938840f16402e1c0c6e5f07a81a7cc28b476bc5925faa9",
+    "backup.npz": "84c8c738e0ee5ee8661867f656b362f95af4326d6c2a28706ada17ce12b2126a",
+    "status.json": "07a81cb4ab7ccadea76e976c289f39216852130f724dca0a14ab6710e545347b",
+    "report.json": "21ea929866675c289c27fdbd5c4e840ba4d34f5ecc0a203b35101d246b32e9d5"
+  },
+  "models": {
+    "continuation": {
+      "file": "models/continuation-482144.json",
+      "step": 482144,
+      "gain": 1.0,
+      "sha256": "835bdb05dc46875cee2a1024ae0a8d8551b29a4f42a9f74bbc7999b40fee3f3a",
+      "bytes": 25649
+    },
+    "ranking": {
+      "file": "models/ranking-8350320.json",
+      "step": 8350320,
+      "gain": 0.5,
+      "sha256": "418500dbea1eb2e0adf82cd584aecb6b4d04854b4b26c7b50d5ead8ae4220659",
+      "bytes": 1722560
+    }
+  },
+  "validation": {
+    "games": 106,
+    "positions": 4209,
+    "metrics": {
+      "5.1.7": {
+        "top1": 0.5381325730577334,
+        "top3": 0.8013779995248278,
+        "top5": 0.8833452126395819,
+        "mrr": 0.6860093931010649,
+        "nll": 2.891743805430388
+      },
+      "continuation": {
+        "top1": 0.5367070563079116,
+        "top3": 0.8016155856497981,
+        "top5": 0.8833452126395819,
+        "mrr": 0.6852746682181783,
+        "nll": 2.888898128628552
+      },
+      "ranking": {
+        "top1": 0.5355191256830601,
+        "top3": 0.7978142076502732,
+        "top5": 0.8821572820147303,
+        "mrr": 0.6839013604030538,
+        "nll": 2.8643339624863664
+      }
+    }
+  },
+  "historical_test": {
+    "games": 114,
+    "positions": 4315,
+    "metrics": {
+      "5.1.7": {
+        "top1": 0.5346465816917729,
+        "top3": 0.7842410196987254,
+        "top5": 0.8697566628041715,
+        "mrr": 0.6794659255792197,
+        "nll": 2.1379586329783997
+      },
+      "continuation": {
+        "top1": 0.5348783314020857,
+        "top3": 0.7847045191193511,
+        "top5": 0.8685979142526072,
+        "mrr": 0.6791768238229718,
+        "nll": 2.1358912973386457
+      },
+      "ranking": {
+        "top1": 0.53441483198146,
+        "top3": 0.7847045191193511,
+        "top5": 0.8709154113557358,
+        "mrr": 0.6787206949481865,
+        "nll": 2.1104521183077445
+      }
+    },
+    "paired_top1": {
+      "continuation": {
+        "net": 1,
+        "improvements": 15,
+        "regressions": 14,
+        "ci95": [
+          -0.0021573055913807608,
+          0.002663397766650633
+        ]
+      },
+      "ranking": {
+        "net": -1,
+        "improvements": 85,
+        "regressions": 86,
+        "ci95": [
+          -0.006278162572490349,
+          0.00584986341356077
+        ]
+      }
+    },
+    "tactics": {
+      "5.1.7": {
+        "n": 3835,
+        "severe": 179,
+        "drops": 9,
+        "compensated": 25,
+        "regressions": 0,
+        "repairs": 0
+      },
+      "continuation": {
+        "n": 3835,
+        "severe": 190,
+        "drops": 11,
+        "compensated": 23,
+        "regressions": 25,
+        "repairs": 14
+      },
+      "ranking": {
+        "n": 3835,
+        "severe": 205,
+        "drops": 9,
+        "compensated": 26,
+        "regressions": 65,
+        "repairs": 39
+      }
+    },
+    "queen_endgame_mates": {
+      "5.1.7": {
+        "mates": 4,
+        "cases": 4
+      },
+      "continuation": {
+        "mates": 4,
+        "cases": 4
+      },
+      "ranking": {
+        "mates": 4,
+        "cases": 4
+      }
+    }
+  },
+  "integrity": {
+    "corpus_cutoff_utc": "2026-12-20T14:08:12Z",
+    "games_by_split": {
+      "train": 2533,
+      "val": 106,
+      "test": 114
+    },
+    "cross_split_game_ids": 0,
+    "cross_split_move_sequences": 0,
+    "shared_raw_position_keys_with_train": {
+      "val": 252,
+      "test": 257
+    },
+    "excluded_training_rows": 206,
+    "historical_prefix_sha256": "aa73e579f69a63e5aeee13c80085d85d464ea97aca5fcac53838e9e9d8025682",
+    "expected_historical_prefix_sha256": "245eaf5e45c4471f8d27c940f5ed1f56753cca08896d73aedb9cb795ca3efa24",
+    "historical_prefix_verified": false,
+    "human_moves_present_in_reference_book": {
+      "val": 430,
+      "test": 499
+    },
+    "independent_future_games": 0
+  }
+}

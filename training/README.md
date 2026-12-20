@@ -25,3 +25,66 @@ Para jugar **no** hace falta este paso. Hace falta el corpus original, en PGN, e
 ## Cerrar finales ganados con dama
 
 `python -m training.train_queen_endgame --corpus <carpeta-de-PGN> --output data/nk_martin/queen_endgame_v1.json` usa las subcarpetas `chesscom` y `lichess`. El conjunto de prueba separa partidas completas; no se publican las partidas ni jugadas individuales del entrenamiento. El perfil prioriza alternativas que conservan una gran ventaja, sin cambiar la política normal fuera de este tipo de final. Stockfish comprueba las alternativas y da prioridad al mate forzado.
+
+## Auditoría final del piloto del 20 de diciembre de 2026
+
+Se conserva el modelo de 5.1.7. El piloto terminó con 8 h 1 min 43 s de
+cómputo efectivo, 11.083.872 pasos y seis réplicas de ranking. Las
+9.931.149.312 muestras acumuladas incluyen reutilización. El ajuste dispuso de
+75.544 decisiones de entrenamiento tras las exclusiones. El
+[manifiesto del checkpoint](checkpoint_deep_pilot_2026-12-20.json) registra las
+huellas, los pasos seleccionados y las métricas completas.
+
+Validación histórica sobre 4.209 decisiones de 106 partidas. La pérdida
+logarítmica (NLL) se expresa en nats.
+
+| Modelo | Top 1 | Top 3 | Top 5 | MRR | NLL |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 5.1.7 | 53,81 % | 80,14 % | 88,33 % | 0,6860 | 2,8917 |
+| Continuación | 53,67 % | 80,16 % | 88,33 % | 0,6853 | 2,8889 |
+| Ranking | 53,55 % | 79,78 % | 88,22 % | 0,6839 | 2,8643 |
+
+El ranking asignó en promedio mejor probabilidad a la jugada humana. 5.1.7
+tuvo la mejor primera elección y el mejor MRR en validación. En la prueba
+histórica de 4.315 decisiones, la continuación ganó un acierto Top 1 y el
+ranking perdió uno. Ambos intervalos pareados al 95 % incluyen cero. Se
+registraron 179, 190 y 205 errores graves respectivamente en 3.835 decisiones
+auditadas. Los tres modelos convirtieron 4 de 4 finales de dama.
+
+Se reconstruyó el corpus a partir de los PGN y coincidió su huella. Se
+verificaron la legalidad de las etiquetas, las divisiones temporales, la
+ausencia de IDs o secuencias completas compartidas entre divisiones y la
+exclusión de 206 filas de entrenamiento que compartían posición con validación
+o prueba. Se reprodujeron los resultados desde la caché local. La huella del
+prefijo del corpus usado por la referencia histórica difiere de la esperada.
+El repertorio de 5.1.7 ya contiene la jugada humana exacta en 430 decisiones
+de validación y 499 de prueba. Hubo cero partidas posteriores al corte
+disponibles para una prueba independiente. La evidencia favorece conservar
+5.1.7 para reproducir el estilo, con esa limitación de independencia.
+
+Se verificaron el checkpoint final, su respaldo con los mismos pesos y
+optimizador, los 35 artefactos y la copia local de 5.1.7 en
+`.local-training/5.1.7/`. El checkpoint y sus respaldos binarios se conservan
+en `.local-training/pilot/`. La prueba local de la app verificó el modelo
+activo por su huella, el filtro táctico, el juego con blancas y negras con
+reloj y una partida sin reloj completa de 72 medias jugadas. Una prueba
+histórica de `tests.test_personal` requiere el archivo local ausente
+`data/nk_martin/style-v2/recent/splits.json`.
+
+### PythonAnywhere
+
+Los endpoints públicos `/api/health` y `/api/clone` confirmaron la instancia
+operativa con el modelo 5.1.7 esperado. El árbol versionado previo a la
+auditoría ocupa 18,6 MiB y el modelo activo, incluido en esa cifra, 4,9 MiB.
+La partida local en Windows registró picos de 236,4 MiB en Python y 321,3 MiB
+en el proceso Stockfish. Son medidas locales. El límite publicado es 3 GB
+por proceso y la cuota gratuita de disco es 512 MiB.
+[Límite de RAM](https://help.pythonanywhere.com/pages/RAMLimit) ·
+[Cuota de disco](https://help.pythonanywhere.com/pages/DiskQuota)
+
+En Linux la app requiere Stockfish 19 en `PATH` o en la ruta indicada por
+`CHESSOPUS_STOCKFISH`. La huella de almacenamiento de una instalación nueva
+depende del binario Linux, del entorno Python y del espacio disponible en la
+cuenta. Las dependencias de producción instaladas en Windows ocuparon
+726 MiB. Se verificó la instancia existente mediante su API pública. La
+cuota libre y el consumo de procesos en el servidor siguen sin medir.
