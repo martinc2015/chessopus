@@ -406,3 +406,12 @@ body {
     font-size: 15px;
   }
 }
+
+.app-version {
+  margin: .35rem 0 0;
+  padding-inline: .5rem;
+  text-align: center;
+  font-size: .75rem;
+  opacity: .8;
+  overflow-wrap: anywhere;
+}

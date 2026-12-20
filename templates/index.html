@@ -63,7 +63,7 @@
         </select>
       </label>
     </div>
-    <p class="app-version" aria-label="Version de la aplicacion">v5.1.5</p>
+    <p class="app-version" aria-label="Version de la aplicacion">v{{ build.version }}{% if build.committed_at %} · <time datetime="{{ build.committed_at }}">{{ build.date_text }}</time>{% endif %}{% if build.author %} · {{ build.author }}{% endif %}</p>
   </main>
 </body>
 </html>

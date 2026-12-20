@@ -18,3 +18,7 @@ data/nk_martin/style-v*/cache/
 
 training/state_5m.json
 training/candidate_6h05.json
+
+training/state_10m.json
+training/candidate_6h15.json
+/build_info.json

@@ -108,6 +108,13 @@ class PersonalEngine:
             if final is not None:
                 self._four_hour_weights = final
                 self.style_adjustment_6h05 = "personal-extra-6h05-v1"
+        self.style_adjustment_6h15 = None
+        if self.style_adjustment_6h05 is not None:
+            from .style_six_hours_fifteen import load_candidate as load_final_continuation
+            updated = load_final_continuation(model_path)
+            if updated is not None:
+                self._four_hour_weights = updated
+                self.style_adjustment_6h15 = "personal-extra-6h15-v1"
         with zipfile.ZipFile(io.BytesIO(payload)) as bundle:
             self.policy = json.loads(bundle.read("policy.json"))
             if (

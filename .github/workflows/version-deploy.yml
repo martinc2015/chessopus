@@ -1,0 +1,35 @@
+name: Versionar ChessOpus
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Probar el versionado
+        run: python3 -B -m unittest scripts.test_stamp_version
+      - name: Preparar el sello de este commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          CHESSOPUS_COMMIT_LOGIN="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA" --jq '.author.login // empty' || true)" \
+            python3 -B -m scripts.stamp_version --output "$RUNNER_TEMP/chessopus-build/build_info.json"
+      - name: Empaquetar la app con su versión
+        run: |
+          git archive --format=zip -o "$RUNNER_TEMP/chessopus-build/chessopus.zip" HEAD
+          (cd "$RUNNER_TEMP/chessopus-build" && zip -q chessopus.zip build_info.json)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chessopus-build
+          path: ${{ runner.temp }}/chessopus-build/
+          if-no-files-found: error

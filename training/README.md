@@ -17,3 +17,7 @@ Para jugar **no** hace falta este paso. Hace falta el corpus original, en PGN, e
 ## Continuación de cinco minutos (5.1.5)
 
 `checkpoint_6h05.json` guarda el estado final de la continuación. Para reproducir la corrida con el mismo corpus, ejecutá `python -m training.continue_5m --workers 4`. Si no hay un estado de trabajo, parte del checkpoint de 6 horas y de los pesos publicados en 5.1.4. Escribe `state_5m.json` y `candidate_6h05.json` sin modificar los pesos de la app.
+
+## Diez minutos adicionales (5.1.6)
+
+`checkpoint_6h15.json` guarda el estado después de 6 h 15 min de la corrida acumulativa. `python -m training.continue_10m --workers 4` reproduce el tramo final desde el checkpoint de 6 h 05 min si tenés el mismo corpus. Los resultados se escriben aparte; no modifica el modelo activo.
